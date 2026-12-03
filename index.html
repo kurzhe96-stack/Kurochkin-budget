@@ -22,29 +22,26 @@
     body { margin: 0; padding: 12px 12px 92px; background: var(--bg); color: var(--text); }
     .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
     h2 { margin: 0 0 12px; font-size: 18px; }
-    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; background: rgba(255,107,0,0.16); color: var(--orange); }
+    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .month-select {
+      width: auto; min-width: 130px; margin-bottom: 0; padding: 6px 10px;
+      border-radius: 12px; font-size: 13px; font-weight: 600;
+      background: rgba(255,107,0,0.16); color: var(--orange); border: 1px solid rgba(255,107,0,0.35);
+    }
 
-    /* Балансы и траты двоих */
     .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .split-box { background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px; }
     .split-label { font-size: 12px; color: var(--hint); }
     .split-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
     .split-sub { font-size: 12px; color: var(--hint); margin-top: 4px; }
 
-    /* Быстрые суммы */
-    .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 12px; }
-    .quick-btn { padding: 8px 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
-
-    /* Сетка категорий */
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
     .cat-btn { background: rgba(255,255,255,0.04); border: 2px solid transparent; border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; }
     .cat-btn.active { border-color: var(--accent); background: rgba(255,107,0,0.14); }
     .cat-icon { font-size: 22px; display: block; margin-bottom: 4px; }
-    .cat-name { font-size: 11px; font-weight: 500; line-height: 1.2; }
+    .cat-name { font-size: 11px; font-weight: 500; line-height: 1.2; word-break: break-word; }
 
-    /* Поля ввода */
-    .amount-input { width: 100%; font-size: 32px; font-weight: 700; text-align: center; border: none; background: rgba(255,255,255,0.05); color: var(--text); border-radius: 14px; padding: 14px; outline: none; }
+    .amount-input { width: 100%; font-size: 32px; font-weight: 700; text-align: center; border: none; background: rgba(255,255,255,0.05); color: var(--text); border-radius: 14px; padding: 14px; outline: none; margin-bottom: 10px; }
     .toggle-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .toggle-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text); font-weight: 600; cursor: pointer; }
     .toggle-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
@@ -61,48 +58,47 @@
     .primary-btn.blue { background: var(--blue); color: #fff; }
     .primary-btn:disabled { opacity: 0.5; }
 
-    /* Прогресс-бары */
+    .cat-spend-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; margin-bottom: 8px; border-radius: 12px;
+      background: rgba(255,255,255,0.04); cursor: pointer; border: 1px solid transparent;
+    }
+    .cat-spend-row.selected { border-color: var(--accent); background: rgba(255,107,0,0.12); }
+
     .prog-item { margin-bottom: 14px; }
     .prog-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
     .prog-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
     .prog-fill { height: 100%; background: var(--green); border-radius: 6px; transition: width 0.3s; }
     .prog-fill.warn { background: var(--orange); }
-    .prog-fill.over { background: var(--red); }
 
-    /* Обязательные платежи и история */
     .ob-item, .hist-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .ob-item:last-child, .hist-item:last-child { border-bottom: none; }
     .ob-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .ob-btn { padding: 7px 11px; border-radius: 8px; border: none; background: var(--green); color: #fff; font-weight: 600; font-size: 12px; cursor: pointer; }
-    .mini-btn { padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: var(--text); font-weight: 600; font-size: 11px; cursor: pointer; }
+    .mini-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: var(--text); font-weight: 600; font-size: 11px; cursor: pointer; }
     .mini-btn.danger { border-color: rgba(255,59,48,0.4); color: var(--red); background: rgba(255,59,48,0.08); }
     .ob-done { font-size: 12px; color: var(--green); font-weight: 600; }
 
-    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .filter-chip { padding: 6px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--hint); font-size: 12px; font-weight: 600; cursor: pointer; }
     .filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-    /* Итоги и аналитика */
-    .stat-pill { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .stat-big { font-size: 20px; font-weight: 800; color: var(--green); }
-
-    /* Нижняя навигация (6 вкладок) */
     .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 18px; z-index: 100; }
-    .nav-item { flex: 1; text-align: center; font-size: 10px; color: var(--hint); cursor: pointer; }
+    .nav-item { flex: 1; text-align: center; font-size: 9px; color: var(--hint); cursor: pointer; }
     .nav-item.active { color: var(--accent); font-weight: 600; }
-    .nav-icon { font-size: 17px; display: block; margin-bottom: 2px; }
+    .nav-icon { font-size: 16px; display: block; margin-bottom: 2px; }
     .tab { display: none; }
     .tab.active { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- ВКЛАДКА 1: ВВОД РАСХОДА -->
+  <!-- 1. ВВОД РАСХОДА -->
   <div id="tab-add" class="tab active">
     <div class="card">
       <div class="header-row">
-        <h2>Новая трата</h2>
-        <span class="badge" id="current-month-badge">нояб. 2026</span>
+        <h2 style="margin:0;">Новая трата</h2>
+        <select id="month-select" class="month-select" onchange="onMonthChange(this.value)"></select>
       </div>
 
       <div class="toggle-row">
@@ -111,16 +107,10 @@
       </div>
 
       <input type="number" id="amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
-      <div class="quick-row">
-        <button class="quick-btn" onclick="setQuickAmount(500)">+500 ₽</button>
-        <button class="quick-btn" onclick="setQuickAmount(1000)">+1 000 ₽</button>
-        <button class="quick-btn" onclick="setQuickAmount(2500)">+2 500 ₽</button>
-        <button class="quick-btn" onclick="setQuickAmount(5000)">+5 000 ₽</button>
-      </div>
 
       <div class="cat-grid" id="category-grid"></div>
 
-      <input type="text" id="comment" placeholder="Комментарий (например: Пятерочка, метро, кино)">
+      <input type="text" id="comment" placeholder="Комментарий (например: Пятерочка, косметика)">
 
       <select id="account-select">
         <option value="Карта Жени">Карта Жени</option>
@@ -131,18 +121,10 @@
 
       <button class="primary-btn" id="submit-btn" onclick="submitExpense()">Добавить расход</button>
     </div>
-
-    <div class="card">
-      <div class="header-row">
-        <h2 style="margin:0;">Последние операции</h2>
-        <button class="mini-btn" onclick="openHistoryTab()">Вся история →</button>
-      </div>
-      <div id="recent-list" style="font-size: 14px; color: var(--hint);">Загрузка данных из таблицы...</div>
-    </div>
   </div>
 
-  <!-- ВКЛАДКА 2: ДЕНЬГИ (ДОХОДЫ И ПЕРЕВОД МЕЖДУ СЧЕТАМИ) -->
-  <div id="tab-money" class="tab">
+  <!-- 2. ДОХОД И ПЕРЕВОД МЕЖДУ СЧЕТАМИ -->
+  <div id="tab-income" class="tab">
     <div class="card">
       <h2>Внести доход</h2>
       <div class="toggle-row">
@@ -152,7 +134,7 @@
 
       <input type="number" id="inc-amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
 
-      <label style="margin-top: 10px;">Откуда пришли деньги</label>
+      <label>Откуда пришли деньги</label>
       <select id="inc-category">
         <option value="Зарплата">💼 Зарплата</option>
         <option value="Доп. заработок">⚡ Доп. заработок</option>
@@ -167,7 +149,7 @@
         <option value="Накопительный счет">Накопительный счет</option>
       </select>
 
-      <input type="text" id="inc-comment" placeholder="Комментарий (например: аванс, подработка)">
+      <input type="text" id="inc-comment" placeholder="Комментарий (например: аванс, проект)">
       <button class="primary-btn green" id="inc-submit-btn" onclick="submitIncome()">Зачислить доход</button>
     </div>
 
@@ -182,7 +164,7 @@
 
       <input type="number" id="tr-amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
 
-      <label style="margin-top: 10px;">Счет списания</label>
+      <label>Счет списания</label>
       <select id="tr-account-from">
         <option value="Карта Жени">Карта Жени</option>
         <option value="Карта Полины">Карта Полины</option>
@@ -198,31 +180,109 @@
         <option value="Накопительный счет">Накопительный счет</option>
       </select>
 
-      <input type="text" id="tr-comment" placeholder="Комментарий (например: на общий счет)">
+      <input type="text" id="tr-comment" placeholder="Комментарий (например: на общий бюджет)">
       <button class="primary-btn blue" id="tr-submit-btn" onclick="submitTransfer()">Выполнить перевод</button>
     </div>
   </div>
 
-  <!-- ВКЛАДКА 3: ИСТОРИЯ ОПЕРАЦИЙ -->
+  <!-- 3. ИСТОРИЯ ОПЕРАЦИЙ -->
   <div id="tab-history" class="tab">
     <div class="card">
-      <h2>История операций за месяц</h2>
+      <h2>История операций</h2>
+
       <div class="filter-row">
-        <button class="filter-chip active" data-filter="ALL" onclick="setHistoryFilter('ALL', this)">Все</button>
-        <button class="filter-chip" data-filter="Расход" onclick="setHistoryFilter('Расход', this)">Расходы</button>
-        <button class="filter-chip" data-filter="Доход" onclick="setHistoryFilter('Доход', this)">Доходы</button>
-        <button class="filter-chip" data-filter="Перевод между счетами" onclick="setHistoryFilter('Перевод между счетами', this)">Переводы</button>
+        <button class="filter-chip active" data-type="ALL" onclick="setTypeFilter('ALL', this)">Все</button>
+        <button class="filter-chip" data-type="Расход" onclick="setTypeFilter('Расход', this)">Расходы</button>
+        <button class="filter-chip" data-type="Доход" onclick="setTypeFilter('Доход', this)">Доходы</button>
+        <button class="filter-chip" data-type="Перевод между счетами" onclick="setTypeFilter('Перевод между счетами', this)">Переводы</button>
       </div>
+
+      <div class="filter-row">
+        <button class="filter-chip active" data-range="MONTH" onclick="setRangePreset('MONTH', this)">Весь месяц</button>
+        <button class="filter-chip" data-range="TODAY" onclick="setRangePreset('TODAY', this)">Сегодня</button>
+        <button class="filter-chip" data-range="7D" onclick="setRangePreset('7D', this)">7 дней</button>
+        <button class="filter-chip" data-range="14D" onclick="setRangePreset('14D', this)">14 дней</button>
+        <button class="filter-chip" data-range="30D" onclick="setRangePreset('30D', this)">30 дней</button>
+      </div>
+
+      <div class="split-grid" style="margin-top:4px; margin-bottom:10px;">
+        <div>
+          <label>С даты</label>
+          <input type="date" id="hist-date-from" onchange="renderHistory()" style="margin-bottom:0;">
+        </div>
+        <div>
+          <label>По дату</label>
+          <input type="date" id="hist-date-to" onchange="renderHistory()" style="margin-bottom:0;">
+        </div>
+      </div>
+
       <div id="history-list" style="font-size: 14px; color: var(--hint);">Загрузка...</div>
     </div>
   </div>
 
-  <!-- ВКЛАДКА 4: ПРОГНОЗ И СЕМЬЯ -->
-  <div id="tab-plan" class="tab">
+  <!-- 4. ЦЕЛИ -->
+  <div id="tab-goals" class="tab">
     <div class="card">
-      <h2>Балансы и расходы за месяц</h2>
+      <h2>Накопления и цели</h2>
+      <div id="goals-list">Загрузка...</div>
+    </div>
+
+    <div class="card">
+      <h2>Пополнить цель</h2>
+      <label>Цель</label>
+      <select id="goal-topup-select"></select>
+
+      <div class="toggle-row">
+        <button class="toggle-btn green active" id="goal-person-zhenya" onclick="selectGoalPerson('Женя')">👨 Женя</button>
+        <button class="toggle-btn green" id="goal-person-polina" onclick="selectGoalPerson('Полина')">👩 Полина</button>
+      </div>
+
+      <input type="number" id="goal-topup-amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
+
+      <label>Откуда списать</label>
+      <select id="goal-from-select">
+        <option value="Общий счет">Общий счет</option>
+        <option value="Карта Жени">Карта Жени</option>
+        <option value="Карта Полины">Карта Полины</option>
+        <option value="Накопительный счет">Накопительный счет</option>
+      </select>
+
+      <input type="text" id="goal-topup-comment" placeholder="Комментарий (необязательно)">
+      <button class="primary-btn green" onclick="submitGoalTopUp()">Пополнить цель</button>
+    </div>
+
+    <div class="card">
+      <h2>Новая цель</h2>
+      <input type="text" id="new-goal-name" placeholder="Название цели (например: Отпуск, Ремонт)">
+      <input type="number" id="new-goal-target" placeholder="Целевая сумма в рублях">
+      <input type="number" id="new-goal-saved" placeholder="Уже отложено (по умолчанию 0)">
+      <button class="primary-btn" onclick="addNewGoal()">Создать цель</button>
+    </div>
+  </div>
+
+  <!-- 5. ОБЯЗАТЕЛЬНЫЕ ТРАТЫ -->
+  <div id="tab-obligations" class="tab">
+    <div class="card">
+      <h2>Обязательные и будущие траты</h2>
+      <div id="obligations-list">Загрузка...</div>
+    </div>
+
+    <div class="card">
+      <h2>Добавить обязательную трату</h2>
+      <input type="text" id="ob-title" placeholder="Название (например: Аренда, страховка)">
+      <input type="date" id="ob-date">
+      <input type="number" id="ob-amount" placeholder="Сумма в рублях">
+      <select id="ob-category"></select>
+      <button class="primary-btn" onclick="addObligation()">Добавить обязательную трату</button>
+    </div>
+  </div>
+
+  <!-- 6. ИТОГИ И КАТЕГОРИИ -->
+  <div id="tab-summary" class="tab">
+    <div class="card">
+      <h2>Балансы и итоги месяца</h2>
       <div style="font-size: 28px; font-weight: 800;" id="total-spent">0 ₽</div>
-      <div style="font-size: 13px; color: var(--hint);">Всего потрачено в этом месяце</div>
+      <div style="font-size: 13px; color: var(--hint);">Потрачено за выбранный месяц</div>
 
       <div class="split-grid">
         <div class="split-box">
@@ -244,54 +304,10 @@
         </div>
         <div id="accounts-breakdown" style="font-size: 12px; color: var(--hint); margin-top: 8px;"></div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>План / Прогноз по категориям</h2>
-      <div id="plan-bars"></div>
-    </div>
-
-    <div class="card">
-      <h2>Задать свой прогноз на месяц</h2>
-      <select id="plan-category"></select>
-      <input type="number" id="plan-amount" placeholder="Лимит в рублях (например: 15000)">
-      <button class="primary-btn" onclick="saveCategoryPlan()">Сохранить прогноз</button>
-    </div>
-  </div>
-
-  <!-- ВКЛАДКА 5: ОБЯЗАТЕЛЬНЫЕ ТРАТЫ -->
-  <div id="tab-obligations" class="tab">
-    <div class="card">
-      <h2>Обязательные и будущие траты</h2>
-      <p style="font-size: 13px; color: var(--hint); margin-top: -6px;">Синхронизировано с листом «06. Обязательства»</p>
-      <div id="obligations-list">Загрузка...</div>
-    </div>
-
-    <div class="card">
-      <h2>Добавить обязательную трату</h2>
-      <input type="text" id="ob-title" placeholder="Название (например: День рождения Миши)">
-      <input type="date" id="ob-date">
-      <input type="number" id="ob-amount" placeholder="Сумма в рублях (например: 10000)">
-      <select id="ob-category"></select>
-      <button class="primary-btn" onclick="addObligation()">Добавить обязательную трату</button>
-    </div>
-  </div>
-
-  <!-- ВКЛАДКА 6: ИТОГИ -->
-  <div id="tab-summary" class="tab">
-    <div class="card">
-      <h2>Итоги месяца</h2>
-      <div class="stat-pill">
-        <div>
-          <div style="font-size: 13px; color: var(--hint);">Безопасный лимит в день</div>
-          <div style="font-size: 11px; color: var(--hint);" id="days-left-label">Осталось дней: —</div>
-        </div>
-        <div class="stat-big" id="safe-daily-limit">0 ₽</div>
-      </div>
-
-      <div class="split-grid">
+      <div class="split-grid" style="margin-top: 10px;">
         <div class="split-box">
-          <div class="split-label">Общий остаток на счетах</div>
+          <div class="split-label">Общий остаток</div>
           <div class="split-val" id="total-balance">0 ₽</div>
         </div>
         <div class="split-box">
@@ -302,21 +318,21 @@
 
       <div class="split-grid" style="margin-top: 10px;">
         <div class="split-box">
-          <div class="split-label">Предстоит по обязательствам</div>
-          <div class="split-val" id="upcoming-obligations">0 ₽</div>
-        </div>
-        <div class="split-box">
           <div class="split-label">Переводов за месяц</div>
           <div class="split-val" id="total-transfers" style="color: var(--blue);">0 ₽</div>
         </div>
-      </div>
-
-      <div class="split-box" style="margin-top: 10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="split-label">Чистый результат (Доходы − Расходы)</span>
-          <span class="split-val" id="net-cashflow" style="margin-top:0;">0 ₽</span>
+        <div class="split-box">
+          <div class="split-label">Доходы − Расходы</div>
+          <div class="split-val" id="net-cashflow">0 ₽</div>
         </div>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Траты по категориям</h2>
+      <p style="font-size: 12px; color: var(--hint); margin-top: -6px;">Нажмите на категорию, чтобы посмотреть траты внутри неё</p>
+      <div id="category-spend-list"></div>
+      <div id="category-drilldown" style="margin-top: 12px;"></div>
     </div>
 
     <div class="card">
@@ -325,30 +341,45 @@
     </div>
 
     <div class="card">
-      <h2>Структура расходов по категориям</h2>
-      <div id="top-categories">Загрузка...</div>
-    </div>
+      <h2>Управление категориями</h2>
+      <div class="split-grid" style="margin-top:0;">
+        <div>
+          <label>Иконка</label>
+          <select id="new-cat-icon" style="margin-bottom:0;">
+            <option value="💄">💄 Косметика</option>
+            <option value="🐾">🐾 Питомцы</option>
+            <option value="🏋️">🏋️ Спорт</option>
+            <option value="📚">📚 Учёба</option>
+            <option value="🛠️">🛠️ Ремонт</option>
+            <option value="✈️">✈️ Поездки</option>
+            <option value="🏷️">🏷️ Другое</option>
+          </select>
+        </div>
+        <div>
+          <label>Название</label>
+          <input type="text" id="new-cat-name" placeholder="Например: Спорт" style="margin-bottom:0;">
+        </div>
+      </div>
+      <button class="primary-btn" style="margin-top:10px;" onclick="addCategoryItem()">Добавить категорию</button>
 
-    <div class="card">
-      <h2>Цели и накопления</h2>
-      <div id="goals-list">Загрузка...</div>
+      <div style="margin-top: 14px;" id="manage-categories-list"></div>
     </div>
   </div>
 
-  <!-- НАВИГАЦИЯ -->
+  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
   <div class="nav">
     <div class="nav-item active" onclick="switchTab('add', this)"><span class="nav-icon">➕</span>Ввод</div>
-    <div class="nav-item" onclick="switchTab('money', this)"><span class="nav-icon">💸</span>Деньги</div>
+    <div class="nav-item" onclick="switchTab('income', this)"><span class="nav-icon">💵</span>Доход</div>
     <div class="nav-item" onclick="switchTab('history', this)"><span class="nav-icon">🧾</span>История</div>
-    <div class="nav-item" onclick="switchTab('plan', this)"><span class="nav-icon">📊</span>Прогноз</div>
+    <div class="nav-item" onclick="switchTab('goals', this)"><span class="nav-icon">🎯</span>Цели</div>
     <div class="nav-item" onclick="switchTab('obligations', this)"><span class="nav-icon">📅</span>Обязат.</div>
     <div class="nav-item" onclick="switchTab('summary', this)"><span class="nav-icon">📈</span>Итоги</div>
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzrdf-cpseYjqP1wpp-Brquic8YkeFLI0c-ScNFPsGBtgBCG7VLFixEBcBC-lwMgHi2/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyvQ645CINib1oSRza3OXzfS-4220cvFxgS6OwTWNqhRJ-LACxCFYU-QHBuooPn1WlJ/exec';
 
-    const CATEGORIES = [
+    const FALLBACK_CATEGORIES = [
       { id: 'Продукты', label: 'Продукты', icon: '🛒' },
       { id: 'Авто', label: 'Машина', icon: '🚗' },
       { id: 'Аренда квартиры', label: 'Аренда', icon: '🏠' },
@@ -356,16 +387,22 @@
       { id: 'Транспорт', label: 'Транспорт', icon: '🚌' },
       { id: 'Досуг', label: 'Досуг', icon: '🎭' },
       { id: 'Одежда и обувь', label: 'Одежда и обувь', icon: '👟' },
+      { id: 'Косметика', label: 'Косметика', icon: '💄' },
       { id: 'Подарки', label: 'Подарки', icon: '🎁' },
       { id: 'Здоровье и аптека', label: 'Здоровье', icon: '💊' },
       { id: 'Прочее', label: 'Другое', icon: '📦' }
     ];
 
+    let categories = FALLBACK_CATEGORIES.slice();
+    let selectedMonth = '';
     let selectedPayer = 'Женя';
     let selectedIncomePerson = 'Женя';
     let selectedTransferPerson = 'Женя';
+    let selectedGoalPerson = 'Женя';
     let selectedCategory = 'Продукты';
-    let historyFilter = 'ALL';
+    let selectedDrilldownCategory = null;
+    let typeFilter = 'ALL';
+    let rangePreset = 'MONTH';
     let appData = null;
 
     const tg = window.Telegram.WebApp;
@@ -379,15 +416,38 @@
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
-    function init() {
-      const grid = document.getElementById('category-grid');
-      const planSelect = document.getElementById('plan-category');
-      const obSelect = document.getElementById('ob-category');
+    function parseRuDateToIso(ruDate) {
+      const m = String(ruDate || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+      if (!m) return '';
+      return `${m[3]}-${m[2]}-${m[1]}`;
+    }
 
-      CATEGORIES.forEach(cat => {
+    function init() {
+      const firstName = tg.initDataUnsafe?.user?.first_name || '';
+      const defaultPerson = firstName.toLowerCase().includes('полин') ? 'Полина' : 'Женя';
+      selectPayer(defaultPerson);
+      selectIncomePerson(defaultPerson);
+      selectTransferPerson(defaultPerson);
+      selectGoalPerson(defaultPerson);
+
+      renderCategoriesUI();
+      loadData();
+    }
+
+    function renderCategoriesUI() {
+      if (!categories.some(c => c.id === selectedCategory)) {
+        selectedCategory = categories[0]?.id || 'Прочее';
+      }
+
+      const grid = document.getElementById('category-grid');
+      const obSelect = document.getElementById('ob-category');
+      grid.innerHTML = '';
+      obSelect.innerHTML = '';
+
+      categories.forEach(cat => {
         const btn = document.createElement('div');
         btn.className = 'cat-btn' + (cat.id === selectedCategory ? ' active' : '');
-        btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span class="cat-name">${cat.label}</span>`;
+        btn.innerHTML = `<span class="cat-icon">${cat.icon || '🏷️'}</span><span class="cat-name">${cat.label || cat.id}</span>`;
         btn.onclick = () => {
           document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
@@ -395,34 +455,27 @@
         };
         grid.appendChild(btn);
 
-        const opt1 = document.createElement('option');
-        opt1.value = cat.id;
-        opt1.textContent = `${cat.icon} ${cat.label}`;
-        planSelect.appendChild(opt1);
-
-        const opt2 = document.createElement('option');
-        opt2.value = cat.id;
-        opt2.textContent = `${cat.icon} ${cat.label}`;
-        obSelect.appendChild(opt2);
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = `${cat.icon || '🏷️'} ${cat.label || cat.id}`;
+        obSelect.appendChild(opt);
       });
 
-      const firstName = tg.initDataUnsafe?.user?.first_name || '';
-      if (firstName.toLowerCase().includes('полин')) {
-        selectPayer('Полина');
-        selectIncomePerson('Полина');
-        selectTransferPerson('Полина');
-      } else {
-        selectPayer('Женя');
-        selectIncomePerson('Женя');
-        selectTransferPerson('Женя');
+      const manageBox = document.getElementById('manage-categories-list');
+      if (manageBox) {
+        manageBox.innerHTML = categories.map(cat => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+            <span>${cat.icon || '🏷️'} <b>${cat.label || cat.id}</b></span>
+            <button class="mini-btn danger" onclick="deleteCategoryItem('${escapeJs(cat.id)}')">Удалить</button>
+          </div>
+        `).join('');
       }
-
-      loadData();
     }
 
-    function setQuickAmount(val) {
-      const input = document.getElementById('amount');
-      input.value = parseNum(input.value) + val;
+    function onMonthChange(m) {
+      selectedMonth = m;
+      selectedDrilldownCategory = null;
+      loadData();
     }
 
     function selectPayer(name) {
@@ -447,53 +500,86 @@
       document.getElementById('tr-account-to').value = 'Общий счет';
     }
 
+    function selectGoalPerson(name) {
+      selectedGoalPerson = name;
+      document.getElementById('goal-person-zhenya').classList.toggle('active', name === 'Женя');
+      document.getElementById('goal-person-polina').classList.toggle('active', name === 'Полина');
+      document.getElementById('goal-from-select').value = name === 'Полина' ? 'Карта Полины' : 'Карта Жени';
+    }
+
     function switchTab(tabName, el) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
-      if (el) {
-        el.classList.add('active');
-      } else {
-        const navIdx = ['add', 'money', 'history', 'plan', 'obligations', 'summary'].indexOf(tabName);
-        const navItems = document.querySelectorAll('.nav-item');
-        if (navIdx >= 0 && navItems[navIdx]) navItems[navIdx].classList.add('active');
-      }
+      if (el) el.classList.add('active');
     }
 
-    function openHistoryTab() {
-      switchTab('history', null);
-    }
-
-    function setHistoryFilter(filterVal, el) {
-      historyFilter = filterVal;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    function setTypeFilter(val, el) {
+      typeFilter = val;
+      document.querySelectorAll('.filter-chip[data-type]').forEach(c => c.classList.remove('active'));
       if (el) el.classList.add('active');
       renderHistory();
     }
 
-    async function loadData() {
-      const recentContainer = document.getElementById('recent-list');
-      if (!API_URL.startsWith('https://')) {
-        recentContainer.innerHTML = '<span style="color:var(--red)">Укажите ссылку веб-приложения (/exec) в API_URL</span>';
-        return;
+    function setRangePreset(preset, el) {
+      rangePreset = preset;
+      document.querySelectorAll('.filter-chip[data-range]').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const fromInput = document.getElementById('hist-date-from');
+      const toInput = document.getElementById('hist-date-to');
+      const now = new Date();
+      const fmt = d => d.toISOString().slice(0, 10);
+
+      if (preset === 'MONTH') {
+        fromInput.value = '';
+        toInput.value = '';
+      } else if (preset === 'TODAY') {
+        const s = fmt(now);
+        fromInput.value = s;
+        toInput.value = s;
+      } else {
+        const days = preset === '7D' ? 6 : (preset === '14D' ? 13 : 29);
+        const start = new Date(now);
+        start.setDate(now.getDate() - days);
+        fromInput.value = fmt(start);
+        toInput.value = fmt(now);
       }
+      renderHistory();
+    }
+
+    async function loadData() {
+      const historyEl = document.getElementById('history-list');
       try {
-        const res = await fetch(`${API_URL}?action=getDashboard&t=${Date.now()}`, {
+        const queryMonth = selectedMonth ? `&month=${encodeURIComponent(selectedMonth)}` : '';
+        const res = await fetch(`${API_URL}?action=getDashboard${queryMonth}&t=${Date.now()}`, {
           method: 'GET',
           redirect: 'follow'
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         appData = await res.json();
+
+        if (Array.isArray(appData.categories) && appData.categories.length > 0) {
+          categories = appData.categories;
+          renderCategoriesUI();
+        }
+
+        const monthSelect = document.getElementById('month-select');
+        const months = Array.isArray(appData.availableMonths) && appData.availableMonths.length > 0
+          ? appData.availableMonths
+          : [appData.month];
+        monthSelect.innerHTML = months.map(m => `<option value="${m}" ${m === appData.month ? 'selected' : ''}>${m}</option>`).join('');
+        selectedMonth = appData.month;
+
         renderDashboard();
       } catch (e) {
-        recentContainer.innerHTML = `<span style="color:var(--red)">Ошибка загрузки: ${e.message}</span>`;
+        if (historyEl) historyEl.innerHTML = `<span style="color:var(--red)">Ошибка загрузки: ${e.message}</span>`;
       }
     }
 
     function formatTxRow(t, showCancelBtn) {
       let amountText = `-${formatRub(t.amount)}`;
       let amountColor = 'var(--text)';
-      let badgeText = t.type || 'Расход';
 
       if (t.type === 'Доход') {
         amountText = `+${formatRub(t.amount)}`;
@@ -503,19 +589,18 @@
         amountColor = 'var(--blue)';
       }
 
-      const accParts = [];
-      if (t.accountFrom) accParts.push(`списано: ${t.accountFrom}`);
-      if (t.accountTo) accParts.push(`зачислено: ${t.accountTo}`);
-      if (t.payer) accParts.push(`кто: ${t.payer}`);
-      if (t.comment) accParts.push(t.comment);
-
-      const detailLine = [t.date, badgeText, ...accParts].filter(Boolean).join(' • ');
+      const details = [t.date, t.type];
+      if (t.payer) details.push(`кто: ${t.payer}`);
+      if (t.accountFrom) details.push(`списано: ${t.accountFrom}`);
+      if (t.accountTo) details.push(`зачислено: ${t.accountTo}`);
+      if (t.goal) details.push(`цель: ${t.goal}`);
+      if (t.comment) details.push(t.comment);
 
       return `
         <div class="hist-item">
           <div style="min-width:0; flex:1;">
             <b>${t.category}</b>
-            <div style="font-size:12px; color:var(--hint); margin-top:2px; word-break:break-word;">${detailLine}</div>
+            <div style="font-size:12px; color:var(--hint); margin-top:2px; word-break:break-word;">${details.join(' • ')}</div>
           </div>
           <div class="ob-actions">
             <div style="font-weight:700; color:${amountColor};">${amountText}</div>
@@ -528,22 +613,78 @@
     function renderHistory() {
       const historyEl = document.getElementById('history-list');
       if (!historyEl) return;
-      const list = appData?.historyTransactions || appData?.recentTransactions || [];
-      const filtered = historyFilter === 'ALL'
-        ? list
-        : list.filter(t => t.type === historyFilter);
+      const list = appData?.historyTransactions || [];
+      const dateFrom = document.getElementById('hist-date-from')?.value || '';
+      const dateTo = document.getElementById('hist-date-to')?.value || '';
+
+      const filtered = list.filter(t => {
+        if (typeFilter !== 'ALL' && t.type !== typeFilter) return false;
+        const iso = parseRuDateToIso(t.date);
+        if (dateFrom && iso && iso < dateFrom) return false;
+        if (dateTo && iso && iso > dateTo) return false;
+        return true;
+      });
 
       if (filtered.length === 0) {
-        historyEl.innerHTML = '<div style="color:var(--hint)">Операций по выбранному фильтру нет</div>';
+        historyEl.innerHTML = '<div style="color:var(--hint)">Операций за выбранный период нет</div>';
         return;
       }
       historyEl.innerHTML = filtered.map(t => formatTxRow(t, true)).join('');
     }
 
+    function renderCategorySpendAndDrilldown() {
+      const spendListEl = document.getElementById('category-spend-list');
+      const drillEl = document.getElementById('category-drilldown');
+      if (!spendListEl || !drillEl) return;
+
+      const spentMap = appData?.spentByCategory || {};
+      const totalSpent = appData?.summary?.totalSpent || 0;
+
+      const items = categories
+        .map(c => ({ id: c.id, label: c.label || c.id, icon: c.icon || '🏷️', val: spentMap[c.id] || 0 }))
+        .filter(x => x.val > 0 || categories.length <= 12)
+        .sort((a, b) => b.val - a.val);
+
+      spendListEl.innerHTML = items.map(item => {
+        const pct = totalSpent > 0 ? Math.round((item.val / totalSpent) * 100) : 0;
+        const isSel = selectedDrilldownCategory === item.id;
+        return `
+          <div class="cat-spend-row ${isSel ? 'selected' : ''}" onclick="toggleCategoryDrilldown('${escapeJs(item.id)}')">
+            <span>${item.icon} <b>${item.label}</b> <span style="font-size:12px; color:var(--hint);">(${pct}%)</span></span>
+            <b>${formatRub(item.val)}</b>
+          </div>
+        `;
+      }).join('');
+
+      if (!selectedDrilldownCategory) {
+        drillEl.innerHTML = '';
+        return;
+      }
+
+      const catTxs = (appData?.historyTransactions || [])
+        .filter(t => t.type === 'Расход' && t.category === selectedDrilldownCategory);
+
+      drillEl.innerHTML = `
+        <div class="split-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <b>Траты в категории: ${selectedDrilldownCategory}</b>
+            <button class="mini-btn" onclick="toggleCategoryDrilldown(null)">Закрыть</button>
+          </div>
+          ${catTxs.length === 0
+            ? '<div style="font-size:13px; color:var(--hint);">Трат в этой категории пока нет</div>'
+            : catTxs.map(t => formatTxRow(t, false)).join('')}
+        </div>
+      `;
+    }
+
+    function toggleCategoryDrilldown(catId) {
+      selectedDrilldownCategory = (selectedDrilldownCategory === catId) ? null : catId;
+      renderCategorySpendAndDrilldown();
+    }
+
     function renderDashboard() {
       if (!appData) return;
 
-      document.getElementById('current-month-badge').textContent = appData.month;
       document.getElementById('total-spent').textContent = formatRub(appData.summary.totalSpent);
       document.getElementById('total-income').textContent = formatRub(appData.summary.totalIncome || 0);
       document.getElementById('total-transfers').textContent = formatRub(appData.summary.totalTransfers || 0);
@@ -560,9 +701,6 @@
       document.getElementById('polina-balance').textContent = formatRub(appData.balances?.polina || 0);
       document.getElementById('shared-balance').textContent = formatRub(appData.balances?.shared || 0);
       document.getElementById('total-balance').textContent = formatRub(appData.balances?.total || 0);
-      document.getElementById('upcoming-obligations').textContent = formatRub(appData.summary.upcomingObligations || 0);
-      document.getElementById('safe-daily-limit').textContent = formatRub(appData.summary.safeDailyLimit || 0);
-      document.getElementById('days-left-label').textContent = `Осталось дней в месяце: ${appData.summary.daysLeft || 0}`;
 
       const accBox = document.getElementById('accounts-breakdown');
       if (accBox && Array.isArray(appData.accounts) && appData.accounts.length > 0) {
@@ -571,24 +709,8 @@
           .join('');
       }
 
-      const barsContainer = document.getElementById('plan-bars');
-      barsContainer.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const spent = appData.spentByCategory[cat.id] || 0;
-        const plan = appData.planByCategory[cat.id] || 0;
-        const pct = plan > 0 ? Math.min(Math.round((spent / plan) * 100), 100) : (spent > 0 ? 100 : 0);
-        const cls = plan > 0 && spent > plan ? 'over' : (pct > 80 ? 'warn' : '');
-
-        barsContainer.innerHTML += `
-          <div class="prog-item">
-            <div class="prog-head">
-              <span>${cat.icon} ${cat.label}</span>
-              <span><b>${formatRub(spent)}</b> / ${plan > 0 ? formatRub(plan) : 'без лимита'}</span>
-            </div>
-            <div class="prog-bar"><div class="prog-fill ${cls}" style="width: ${pct}%"></div></div>
-          </div>
-        `;
-      });
+      renderCategorySpendAndDrilldown();
+      renderHistory();
 
       const obContainer = document.getElementById('obligations-list');
       obContainer.innerHTML = '';
@@ -616,15 +738,6 @@
         });
       }
 
-      const recentContainer = document.getElementById('recent-list');
-      if (!appData.recentTransactions || appData.recentTransactions.length === 0) {
-        recentContainer.innerHTML = 'В этом месяце операций пока нет';
-      } else {
-        recentContainer.innerHTML = appData.recentTransactions.map(t => formatTxRow(t, false)).join('');
-      }
-
-      renderHistory();
-
       const coupleShare = document.getElementById('couple-share');
       const zVal = appData.summary.zhenyaSpent || 0;
       const pVal = appData.summary.polinaSpent || 0;
@@ -643,27 +756,11 @@
         </div>
       `;
 
-      const topCatEl = document.getElementById('top-categories');
-      const sortedCats = Object.entries(appData.spentByCategory || {})
-        .sort((a, b) => b[1] - a[1]);
-      const totalSpentForPct = appData.summary.totalSpent || 0;
-      if (sortedCats.length === 0) {
-        topCatEl.innerHTML = '<div style="color:var(--hint)">Трат пока нет</div>';
-      } else {
-        topCatEl.innerHTML = sortedCats.map(([cat, val]) => {
-          const sharePct = totalSpentForPct > 0 ? Math.round((val / totalSpentForPct) * 100) : 0;
-          return `
-            <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
-              <span>${cat} <span style="font-size:12px; color:var(--hint);">(${sharePct}%)</span></span>
-              <b>${formatRub(val)}</b>
-            </div>
-          `;
-        }).join('');
-      }
-
       const goalsEl = document.getElementById('goals-list');
+      const goalSelect = document.getElementById('goal-topup-select');
       if (!appData.goals || appData.goals.length === 0) {
         goalsEl.innerHTML = '<div style="color:var(--hint)">Целей пока нет</div>';
+        goalSelect.innerHTML = '<option value="">Нет целей</option>';
       } else {
         goalsEl.innerHTML = appData.goals.map(g => `
           <div class="prog-item">
@@ -674,6 +771,10 @@
             <div class="prog-bar"><div class="prog-fill" style="width:${g.pct}%"></div></div>
           </div>
         `).join('');
+
+        goalSelect.innerHTML = appData.goals
+          .map(g => `<option value="${g.rowIndex}" data-name="${escapeJs(g.name)}">${g.name} (${formatRub(g.saved)} / ${formatRub(g.target)})</option>`)
+          .join('');
       }
     }
 
@@ -704,7 +805,8 @@
         amount,
         payer: selectedPayer,
         accountFrom: document.getElementById('account-select').value,
-        comment: document.getElementById('comment').value
+        comment: document.getElementById('comment').value,
+        month: selectedMonth
       });
 
       document.getElementById('amount').value = '';
@@ -732,7 +834,8 @@
         amount,
         payer: selectedIncomePerson,
         accountTo: document.getElementById('inc-account-to').value,
-        comment: document.getElementById('inc-comment').value
+        comment: document.getElementById('inc-comment').value,
+        month: selectedMonth
       });
 
       document.getElementById('inc-amount').value = '';
@@ -769,7 +872,8 @@
         payer: selectedTransferPerson,
         accountFrom: accFrom,
         accountTo: accTo,
-        comment: document.getElementById('tr-comment').value
+        comment: document.getElementById('tr-comment').value,
+        month: selectedMonth
       });
 
       document.getElementById('tr-amount').value = '';
@@ -789,15 +893,71 @@
       });
     }
 
-    async function saveCategoryPlan() {
-      const category = document.getElementById('plan-category').value;
-      const plan = parseNum(document.getElementById('plan-amount').value);
-      if (plan <= 0) {
-        tg.showAlert('Введите лимит в рублях');
+    async function addCategoryItem() {
+      const name = document.getElementById('new-cat-name').value.trim();
+      const icon = document.getElementById('new-cat-icon').value;
+      if (!name) {
+        tg.showAlert('Введите название категории');
         return;
       }
-      await sendPost({ action: 'savePlan', category, plan });
-      document.getElementById('plan-amount').value = '';
+      categories.push({ id: name, label: name, icon });
+      renderCategoriesUI();
+      document.getElementById('new-cat-name').value = '';
+      await sendPost({ action: 'addCategory', name, icon });
+      tg.HapticFeedback.notificationOccurred('success');
+      loadData();
+    }
+
+    async function deleteCategoryItem(name) {
+      tg.showConfirm(`Удалить категорию «${name}»?`, async (ok) => {
+        if (!ok) return;
+        categories = categories.filter(c => c.id !== name);
+        renderCategoriesUI();
+        await sendPost({ action: 'deleteCategory', name });
+        tg.HapticFeedback.notificationOccurred('success');
+        loadData();
+      });
+    }
+
+    async function submitGoalTopUp() {
+      const selectEl = document.getElementById('goal-topup-select');
+      const rowIndex = Number(selectEl.value);
+      const goalName = selectEl.options[selectEl.selectedIndex]?.dataset?.name || '';
+      const amount = parseNum(document.getElementById('goal-topup-amount').value);
+      if (!rowIndex || amount <= 0) {
+        tg.showAlert('Выберите цель и введите сумму пополнения');
+        return;
+      }
+
+      await sendPost({
+        action: 'topUpGoal',
+        rowIndex,
+        goalName,
+        amount,
+        payer: selectedGoalPerson,
+        accountFrom: document.getElementById('goal-from-select').value,
+        accountTo: 'Накопительный счет',
+        comment: document.getElementById('goal-topup-comment').value
+      });
+
+      document.getElementById('goal-topup-amount').value = '';
+      document.getElementById('goal-topup-comment').value = '';
+      tg.HapticFeedback.notificationOccurred('success');
+      loadData();
+    }
+
+    async function addNewGoal() {
+      const name = document.getElementById('new-goal-name').value.trim();
+      const target = parseNum(document.getElementById('new-goal-target').value);
+      const saved = parseNum(document.getElementById('new-goal-saved').value);
+      if (!name || target <= 0) {
+        tg.showAlert('Укажите название и целевую сумму');
+        return;
+      }
+      await sendPost({ action: 'addGoal', name, target, saved });
+      document.getElementById('new-goal-name').value = '';
+      document.getElementById('new-goal-target').value = '';
+      document.getElementById('new-goal-saved').value = '';
       tg.HapticFeedback.notificationOccurred('success');
       loadData();
     }
