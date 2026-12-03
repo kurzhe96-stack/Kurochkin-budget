@@ -84,9 +84,9 @@
     .filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
     .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 18px; z-index: 100; }
-    .nav-item { flex: 1; text-align: center; font-size: 9px; color: var(--hint); cursor: pointer; }
+    .nav-item { flex: 1; text-align: center; font-size: 10px; color: var(--hint); cursor: pointer; }
     .nav-item.active { color: var(--accent); font-weight: 600; }
-    .nav-icon { font-size: 16px; display: block; margin-bottom: 2px; }
+    .nav-icon { font-size: 17px; display: block; margin-bottom: 2px; }
     .tab { display: none; }
     .tab.active { display: block; }
   </style>
@@ -220,47 +220,7 @@
     </div>
   </div>
 
-  <!-- 4. ЦЕЛИ -->
-  <div id="tab-goals" class="tab">
-    <div class="card">
-      <h2>Накопления и цели</h2>
-      <div id="goals-list">Загрузка...</div>
-    </div>
-
-    <div class="card">
-      <h2>Пополнить цель</h2>
-      <label>Цель</label>
-      <select id="goal-topup-select"></select>
-
-      <div class="toggle-row">
-        <button class="toggle-btn green active" id="goal-person-zhenya" onclick="selectGoalPerson('Женя')">👨 Женя</button>
-        <button class="toggle-btn green" id="goal-person-polina" onclick="selectGoalPerson('Полина')">👩 Полина</button>
-      </div>
-
-      <input type="number" id="goal-topup-amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
-
-      <label>Откуда списать</label>
-      <select id="goal-from-select">
-        <option value="Общий счет">Общий счет</option>
-        <option value="Карта Жени">Карта Жени</option>
-        <option value="Карта Полины">Карта Полины</option>
-        <option value="Накопительный счет">Накопительный счет</option>
-      </select>
-
-      <input type="text" id="goal-topup-comment" placeholder="Комментарий (необязательно)">
-      <button class="primary-btn green" onclick="submitGoalTopUp()">Пополнить цель</button>
-    </div>
-
-    <div class="card">
-      <h2>Новая цель</h2>
-      <input type="text" id="new-goal-name" placeholder="Название цели (например: Отпуск, Ремонт)">
-      <input type="number" id="new-goal-target" placeholder="Целевая сумма в рублях">
-      <input type="number" id="new-goal-saved" placeholder="Уже отложено (по умолчанию 0)">
-      <button class="primary-btn" onclick="addNewGoal()">Создать цель</button>
-    </div>
-  </div>
-
-  <!-- 5. ОБЯЗАТЕЛЬНЫЕ ТРАТЫ -->
+  <!-- 4. ОБЯЗАТЕЛЬНЫЕ ТРАТЫ -->
   <div id="tab-obligations" class="tab">
     <div class="card">
       <h2>Обязательные и будущие траты</h2>
@@ -277,7 +237,7 @@
     </div>
   </div>
 
-  <!-- 6. ИТОГИ И КАТЕГОРИИ -->
+  <!-- 5. ИТОГИ И КАТЕГОРИИ -->
   <div id="tab-summary" class="tab">
     <div class="card">
       <h2>Балансы и итоги месяца</h2>
@@ -371,15 +331,14 @@
     <div class="nav-item active" onclick="switchTab('add', this)"><span class="nav-icon">➕</span>Ввод</div>
     <div class="nav-item" onclick="switchTab('income', this)"><span class="nav-icon">💵</span>Доход</div>
     <div class="nav-item" onclick="switchTab('history', this)"><span class="nav-icon">🧾</span>История</div>
-    <div class="nav-item" onclick="switchTab('goals', this)"><span class="nav-icon">🎯</span>Цели</div>
     <div class="nav-item" onclick="switchTab('obligations', this)"><span class="nav-icon">📅</span>Обязат.</div>
     <div class="nav-item" onclick="switchTab('summary', this)"><span class="nav-icon">📈</span>Итоги</div>
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyvQ645CINib1oSRza3OXzfS-4220cvFxgS6OwTWNqhRJ-LACxCFYU-QHBuooPn1WlJ/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyWxAaeafPkr-UpboyEUzof5MV96LW3yY4sPUGR97UMNRDQwhjVzLbhfnSwTENK8nih/exec';
 
-    const FALLBACK_CATEGORIES = [
+    const DEFAULT_CATEGORIES = [
       { id: 'Продукты', label: 'Продукты', icon: '🛒' },
       { id: 'Авто', label: 'Машина', icon: '🚗' },
       { id: 'Аренда квартиры', label: 'Аренда', icon: '🏠' },
@@ -393,16 +352,14 @@
       { id: 'Прочее', label: 'Другое', icon: '📦' }
     ];
 
-    let categories = FALLBACK_CATEGORIES.slice();
+    let categories = DEFAULT_CATEGORIES.slice();
     let selectedMonth = '';
     let selectedPayer = 'Женя';
     let selectedIncomePerson = 'Женя';
     let selectedTransferPerson = 'Женя';
-    let selectedGoalPerson = 'Женя';
     let selectedCategory = 'Продукты';
     let selectedDrilldownCategory = null;
     let typeFilter = 'ALL';
-    let rangePreset = 'MONTH';
     let appData = null;
 
     const tg = window.Telegram.WebApp;
@@ -416,8 +373,24 @@
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
+    function normalizeDisplayDate(rawDate) {
+      if (!rawDate) return '—';
+      const str = String(rawDate).trim();
+      const ruMatch = str.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+      if (ruMatch) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return `${dd}.${mm}.${yyyy}`;
+      }
+      return str;
+    }
+
     function parseRuDateToIso(ruDate) {
-      const m = String(ruDate || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+      const clean = normalizeDisplayDate(ruDate);
+      const m = clean.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
       if (!m) return '';
       return `${m[3]}-${m[2]}-${m[1]}`;
     }
@@ -428,7 +401,6 @@
       selectPayer(defaultPerson);
       selectIncomePerson(defaultPerson);
       selectTransferPerson(defaultPerson);
-      selectGoalPerson(defaultPerson);
 
       renderCategoriesUI();
       loadData();
@@ -500,13 +472,6 @@
       document.getElementById('tr-account-to').value = 'Общий счет';
     }
 
-    function selectGoalPerson(name) {
-      selectedGoalPerson = name;
-      document.getElementById('goal-person-zhenya').classList.toggle('active', name === 'Женя');
-      document.getElementById('goal-person-polina').classList.toggle('active', name === 'Полина');
-      document.getElementById('goal-from-select').value = name === 'Полина' ? 'Карта Полины' : 'Карта Жени';
-    }
-
     function switchTab(tabName, el) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -522,14 +487,18 @@
     }
 
     function setRangePreset(preset, el) {
-      rangePreset = preset;
       document.querySelectorAll('.filter-chip[data-range]').forEach(c => c.classList.remove('active'));
       if (el) el.classList.add('active');
 
       const fromInput = document.getElementById('hist-date-from');
       const toInput = document.getElementById('hist-date-to');
       const now = new Date();
-      const fmt = d => d.toISOString().slice(0, 10);
+      const fmt = d => {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      };
 
       if (preset === 'MONTH') {
         fromInput.value = '';
@@ -589,11 +558,11 @@
         amountColor = 'var(--blue)';
       }
 
-      const details = [t.date, t.type];
+      const cleanDate = normalizeDisplayDate(t.date);
+      const details = [cleanDate, t.type];
       if (t.payer) details.push(`кто: ${t.payer}`);
       if (t.accountFrom) details.push(`списано: ${t.accountFrom}`);
       if (t.accountTo) details.push(`зачислено: ${t.accountTo}`);
-      if (t.goal) details.push(`цель: ${t.goal}`);
       if (t.comment) details.push(t.comment);
 
       return `
@@ -642,7 +611,6 @@
 
       const items = categories
         .map(c => ({ id: c.id, label: c.label || c.id, icon: c.icon || '🏷️', val: spentMap[c.id] || 0 }))
-        .filter(x => x.val > 0 || categories.length <= 12)
         .sort((a, b) => b.val - a.val);
 
       spendListEl.innerHTML = items.map(item => {
@@ -720,11 +688,12 @@
         appData.obligations.forEach(ob => {
           const isPaid = String(ob.status || '').toLowerCase().includes('оплачено');
           const safeTitle = escapeJs(ob.title);
+          const cleanObDate = normalizeDisplayDate(ob.nextDate || ob.payDay);
           obContainer.innerHTML += `
             <div class="ob-item">
               <div>
                 <div style="font-weight: 600;">${ob.title}</div>
-                <div style="font-size: 12px; color: var(--hint);">${ob.category} • Дата: ${ob.nextDate || ob.payDay || '—'}</div>
+                <div style="font-size: 12px; color: var(--hint);">${ob.category} • Дата: ${cleanObDate}</div>
                 <div style="font-weight: 700; margin-top: 2px;">${formatRub(ob.amount)}</div>
               </div>
               <div class="ob-actions">
@@ -755,27 +724,6 @@
           <div class="prog-bar"><div class="prog-fill warn" style="width:${pPct}%"></div></div>
         </div>
       `;
-
-      const goalsEl = document.getElementById('goals-list');
-      const goalSelect = document.getElementById('goal-topup-select');
-      if (!appData.goals || appData.goals.length === 0) {
-        goalsEl.innerHTML = '<div style="color:var(--hint)">Целей пока нет</div>';
-        goalSelect.innerHTML = '<option value="">Нет целей</option>';
-      } else {
-        goalsEl.innerHTML = appData.goals.map(g => `
-          <div class="prog-item">
-            <div class="prog-head">
-              <span>🎯 ${g.name} (${g.pct}%)</span>
-              <span><b>${formatRub(g.saved)}</b> / ${formatRub(g.target)}</span>
-            </div>
-            <div class="prog-bar"><div class="prog-fill" style="width:${g.pct}%"></div></div>
-          </div>
-        `).join('');
-
-        goalSelect.innerHTML = appData.goals
-          .map(g => `<option value="${g.rowIndex}" data-name="${escapeJs(g.name)}">${g.name} (${formatRub(g.saved)} / ${formatRub(g.target)})</option>`)
-          .join('');
-      }
     }
 
     async function sendPost(payload) {
@@ -917,49 +865,6 @@
         tg.HapticFeedback.notificationOccurred('success');
         loadData();
       });
-    }
-
-    async function submitGoalTopUp() {
-      const selectEl = document.getElementById('goal-topup-select');
-      const rowIndex = Number(selectEl.value);
-      const goalName = selectEl.options[selectEl.selectedIndex]?.dataset?.name || '';
-      const amount = parseNum(document.getElementById('goal-topup-amount').value);
-      if (!rowIndex || amount <= 0) {
-        tg.showAlert('Выберите цель и введите сумму пополнения');
-        return;
-      }
-
-      await sendPost({
-        action: 'topUpGoal',
-        rowIndex,
-        goalName,
-        amount,
-        payer: selectedGoalPerson,
-        accountFrom: document.getElementById('goal-from-select').value,
-        accountTo: 'Накопительный счет',
-        comment: document.getElementById('goal-topup-comment').value
-      });
-
-      document.getElementById('goal-topup-amount').value = '';
-      document.getElementById('goal-topup-comment').value = '';
-      tg.HapticFeedback.notificationOccurred('success');
-      loadData();
-    }
-
-    async function addNewGoal() {
-      const name = document.getElementById('new-goal-name').value.trim();
-      const target = parseNum(document.getElementById('new-goal-target').value);
-      const saved = parseNum(document.getElementById('new-goal-saved').value);
-      if (!name || target <= 0) {
-        tg.showAlert('Укажите название и целевую сумму');
-        return;
-      }
-      await sendPost({ action: 'addGoal', name, target, saved });
-      document.getElementById('new-goal-name').value = '';
-      document.getElementById('new-goal-target').value = '';
-      document.getElementById('new-goal-saved').value = '';
-      tg.HapticFeedback.notificationOccurred('success');
-      loadData();
     }
 
     async function addObligation() {
