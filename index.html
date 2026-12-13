@@ -2,8 +2,17 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Бюджет Курочкиных</title>
+
+  <!-- PWA & iOS Standalone метатеги -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#121214">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Бюджет">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -18,8 +27,13 @@
       --red: #ff3b30;
       --blue: #0a84ff;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { margin: 0; padding: 12px 12px 92px; background: var(--bg); color: var(--text); }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: calc(12px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--text);
+    }
     .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
     h2 { margin: 0 0 12px; font-size: 18px; }
     .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
@@ -83,7 +97,14 @@
     .filter-chip { padding: 6px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--hint); font-size: 12px; font-weight: 600; cursor: pointer; }
     .filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 18px; z-index: 100; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--card);
+      display: flex;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
     .nav-item { flex: 1; text-align: center; font-size: 10px; color: var(--hint); cursor: pointer; }
     .nav-item.active { color: var(--accent); font-weight: 600; }
     .nav-icon { font-size: 17px; display: block; margin-bottom: 2px; }
@@ -362,8 +383,36 @@
     let typeFilter = 'ALL';
     let appData = null;
 
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try { tg.expand(); } catch (e) {}
+    }
+
+    function safeAlert(msg) {
+      if (tg && typeof tg.showAlert === 'function') {
+        try { tg.showAlert(msg); return; } catch (e) {}
+      }
+      alert(msg);
+    }
+
+    function safeConfirm(msg, callback) {
+      if (tg && typeof tg.showConfirm === 'function') {
+        try { tg.showConfirm(msg, callback); return; } catch (e) {}
+      }
+      callback(window.confirm(msg));
+    }
+
+    function safeHaptic(type) {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
+        try { tg.HapticFeedback.notificationOccurred(type || 'success'); } catch (e) {}
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     function parseNum(val) {
       return Number(String(val || '').replace(',', '.')) || 0;
@@ -396,8 +445,15 @@
     }
 
     function init() {
-      const firstName = tg.initDataUnsafe?.user?.first_name || '';
-      const defaultPerson = firstName.toLowerCase().includes('полин') ? 'Полина' : 'Женя';
+      const firstName = tg?.initDataUnsafe?.user?.first_name || '';
+      const savedPerson = localStorage.getItem('kurochkin_default_person') || '';
+      let defaultPerson = 'Женя';
+      if (firstName) {
+        defaultPerson = firstName.toLowerCase().includes('полин') ? 'Полина' : 'Женя';
+      } else if (savedPerson === 'Полина' || savedPerson === 'Женя') {
+        defaultPerson = savedPerson;
+      }
+
       selectPayer(defaultPerson);
       selectIncomePerson(defaultPerson);
       selectTransferPerson(defaultPerson);
@@ -452,6 +508,7 @@
 
     function selectPayer(name) {
       selectedPayer = name;
+      localStorage.setItem('kurochkin_default_person', name);
       document.getElementById('payer-zhenya').classList.toggle('active', name === 'Женя');
       document.getElementById('payer-polina').classList.toggle('active', name === 'Полина');
       document.getElementById('account-select').value = name === 'Полина' ? 'Карта Полины' : 'Карта Жени';
@@ -611,6 +668,7 @@
 
       const items = categories
         .map(c => ({ id: c.id, label: c.label || c.id, icon: c.icon || '🏷️', val: spentMap[c.id] || 0 }))
+        .filter(x => x.val > 0 || categories.length <= 12)
         .sort((a, b) => b.val - a.val);
 
       spendListEl.innerHTML = items.map(item => {
@@ -739,7 +797,7 @@
     async function submitExpense() {
       const amount = parseNum(document.getElementById('amount').value);
       if (amount <= 0) {
-        tg.showAlert('Введите сумму расхода');
+        safeAlert('Введите сумму расхода');
         return;
       }
       const btn = document.getElementById('submit-btn');
@@ -761,14 +819,14 @@
       document.getElementById('comment').value = '';
       btn.disabled = false;
       btn.textContent = 'Добавить расход';
-      tg.HapticFeedback.notificationOccurred('success');
+      safeHaptic('success');
       loadData();
     }
 
     async function submitIncome() {
       const amount = parseNum(document.getElementById('inc-amount').value);
       if (amount <= 0) {
-        tg.showAlert('Введите сумму дохода');
+        safeAlert('Введите сумму дохода');
         return;
       }
       const btn = document.getElementById('inc-submit-btn');
@@ -790,7 +848,7 @@
       document.getElementById('inc-comment').value = '';
       btn.disabled = false;
       btn.textContent = 'Зачислить доход';
-      tg.HapticFeedback.notificationOccurred('success');
+      safeHaptic('success');
       loadData();
     }
 
@@ -800,11 +858,11 @@
       const accTo = document.getElementById('tr-account-to').value;
 
       if (amount <= 0) {
-        tg.showAlert('Введите сумму перевода');
+        safeAlert('Введите сумму перевода');
         return;
       }
       if (accFrom === accTo) {
-        tg.showAlert('Выберите разные счета для списания и зачисления');
+        safeAlert('Выберите разные счета для списания и зачисления');
         return;
       }
 
@@ -828,15 +886,15 @@
       document.getElementById('tr-comment').value = '';
       btn.disabled = false;
       btn.textContent = 'Выполнить перевод';
-      tg.HapticFeedback.notificationOccurred('success');
+      safeHaptic('success');
       loadData();
     }
 
     async function cancelTransaction(rowIndex, category, amount) {
-      tg.showConfirm(`Отменить операцию «${category}» на ${formatRub(amount)}?`, async (ok) => {
+      safeConfirm(`Отменить операцию «${category}» на ${formatRub(amount)}?`, async (ok) => {
         if (!ok) return;
         await sendPost({ action: 'deleteTransaction', rowIndex });
-        tg.HapticFeedback.notificationOccurred('success');
+        safeHaptic('success');
         loadData();
       });
     }
@@ -845,24 +903,24 @@
       const name = document.getElementById('new-cat-name').value.trim();
       const icon = document.getElementById('new-cat-icon').value;
       if (!name) {
-        tg.showAlert('Введите название категории');
+        safeAlert('Введите название категории');
         return;
       }
       categories.push({ id: name, label: name, icon });
       renderCategoriesUI();
       document.getElementById('new-cat-name').value = '';
       await sendPost({ action: 'addCategory', name, icon });
-      tg.HapticFeedback.notificationOccurred('success');
+      safeHaptic('success');
       loadData();
     }
 
     async function deleteCategoryItem(name) {
-      tg.showConfirm(`Удалить категорию «${name}»?`, async (ok) => {
+      safeConfirm(`Удалить категорию «${name}»?`, async (ok) => {
         if (!ok) return;
         categories = categories.filter(c => c.id !== name);
         renderCategoriesUI();
         await sendPost({ action: 'deleteCategory', name });
-        tg.HapticFeedback.notificationOccurred('success');
+        safeHaptic('success');
         loadData();
       });
     }
@@ -874,7 +932,7 @@
       const category = document.getElementById('ob-category').value;
 
       if (!title || amount <= 0) {
-        tg.showAlert('Укажите название и сумму обязательной траты');
+        safeAlert('Укажите название и сумму обязательной траты');
         return;
       }
 
@@ -889,12 +947,12 @@
       document.getElementById('ob-title').value = '';
       document.getElementById('ob-date').value = '';
       document.getElementById('ob-amount').value = '';
-      tg.HapticFeedback.notificationOccurred('success');
+      safeHaptic('success');
       loadData();
     }
 
     async function payObligation(rowIndex, title) {
-      tg.showConfirm(`Отметить «${title}» как оплаченное от имени ${selectedPayer}?`, async (ok) => {
+      safeConfirm(`Отметить «${title}» как оплаченное от имени ${selectedPayer}?`, async (ok) => {
         if (!ok) return;
         await sendPost({
           action: 'payObligation',
@@ -902,25 +960,25 @@
           payer: selectedPayer,
           accountFrom: document.getElementById('account-select').value
         });
-        tg.HapticFeedback.notificationOccurred('success');
+        safeHaptic('success');
         loadData();
       });
     }
 
     async function cancelObligationPayment(rowIndex, title) {
-      tg.showConfirm(`Отменить оплату «${title}» и вернуть статус в «Ожидает»?`, async (ok) => {
+      safeConfirm(`Отменить оплату «${title}» и вернуть статус в «Ожидает»?`, async (ok) => {
         if (!ok) return;
         await sendPost({ action: 'cancelObligationPayment', rowIndex, title });
-        tg.HapticFeedback.notificationOccurred('success');
+        safeHaptic('success');
         loadData();
       });
     }
 
     async function deleteObligation(rowIndex, title) {
-      tg.showConfirm(`Удалить обязательную трату «${title}»?`, async (ok) => {
+      safeConfirm(`Удалить обязательную трату «${title}»?`, async (ok) => {
         if (!ok) return;
         await sendPost({ action: 'deleteObligation', rowIndex });
-        tg.HapticFeedback.notificationOccurred('success');
+        safeHaptic('success');
         loadData();
       });
     }
