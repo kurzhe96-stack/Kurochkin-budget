@@ -7,7 +7,7 @@
 
   <!-- PWA & iOS Standalone метатеги -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#121214">
+  <meta name="theme-color" content="#0F1417">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Бюджет">
@@ -16,97 +16,201 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: var(--tg-theme-bg-color, #121214);
-      --card: var(--tg-theme-secondary-bg-color, #1c1c1f);
-      --text: var(--tg-theme-text-color, #ffffff);
-      --hint: var(--tg-theme-hint-color, #98989f);
-      --accent: var(--tg-theme-button-color, #ff6b00);
-      --accent-text: var(--tg-theme-button-text-color, #ffffff);
-      --green: #34c759;
-      --orange: #ff9500;
-      --red: #ff3b30;
-      --blue: #0a84ff;
+      --bg: #0F1417;
+      --card: #182026;
+      --card-soft: rgba(255, 255, 255, 0.035);
+      --border: rgba(255, 255, 255, 0.075);
+      --text: #F1F5F9;
+      --hint: #8FA0AC;
+      --accent: #10B981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-text: #062118;
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --green: #10B981;
+      --amber: #EAB308;
+      --red: #F87171;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       margin: 0;
-      padding: calc(12px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom));
-      background: var(--bg);
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(98px + env(safe-area-inset-bottom));
+      background: radial-gradient(circle at top, #152129 0%, var(--bg) 52%);
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
-    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
-    h2 { margin: 0 0 12px; font-size: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
     .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .month-select {
-      width: auto; min-width: 130px; margin-bottom: 0; padding: 6px 10px;
+      width: auto; min-width: 132px; margin-bottom: 0; padding: 7px 11px;
       border-radius: 12px; font-size: 13px; font-weight: 600;
-      background: rgba(255,107,0,0.16); color: var(--orange); border: 1px solid rgba(255,107,0,0.35);
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.32);
     }
 
     .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .split-box { background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px; }
+    .split-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 14px;
+    }
     .split-label { font-size: 12px; color: var(--hint); }
     .split-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
     .split-sub { font-size: 12px; color: var(--hint); margin-top: 4px; }
 
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
-    .cat-btn { background: rgba(255,255,255,0.04); border: 2px solid transparent; border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; }
-    .cat-btn.active { border-color: var(--accent); background: rgba(255,107,0,0.14); }
-    .cat-icon { font-size: 22px; display: block; margin-bottom: 4px; }
-    .cat-name { font-size: 11px; font-weight: 500; line-height: 1.2; word-break: break-word; }
-
-    .amount-input { width: 100%; font-size: 32px; font-weight: 700; text-align: center; border: none; background: rgba(255,255,255,0.05); color: var(--text); border-radius: 14px; padding: 14px; outline: none; margin-bottom: 10px; }
-    .toggle-row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .toggle-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text); font-weight: 600; cursor: pointer; }
-    .toggle-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-    .toggle-btn.green.active { background: var(--green); color: #fff; border-color: var(--green); }
-    .toggle-btn.blue.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-
-    label { display: block; font-size: 12px; color: var(--hint); margin-bottom: 4px; }
-    input[type="text"], input[type="number"], input[type="date"], select {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.05); color: var(--text); font-size: 15px; margin-bottom: 10px;
+    .cat-btn {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .primary-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--accent); color: var(--accent-text); font-size: 16px; font-weight: 600; cursor: pointer; }
-    .primary-btn.green { background: var(--green); color: #fff; }
-    .primary-btn.blue { background: var(--blue); color: #fff; }
+    .cat-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .cat-icon { font-size: 21px; display: block; margin-bottom: 4px; }
+    .cat-name { font-size: 11px; font-weight: 500; line-height: 1.2; word-break: break-word; color: var(--text); }
+
+    .amount-input {
+      width: 100%;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .amount-input:focus { border-color: var(--accent); }
+
+    .toggle-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .toggle-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .toggle-btn.sky.active {
+      background: var(--sky);
+      color: #061824;
+      border-color: var(--sky);
+    }
+
+    label { display: block; font-size: 12px; color: var(--hint); margin-bottom: 5px; }
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-btn.sky { background: var(--sky); color: #061824; }
     .primary-btn:disabled { opacity: 0.5; }
 
     .cat-spend-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px; margin-bottom: 8px; border-radius: 12px;
-      background: rgba(255,255,255,0.04); cursor: pointer; border: 1px solid transparent;
+      padding: 12px; margin-bottom: 8px; border-radius: 14px;
+      background: var(--card-soft); cursor: pointer; border: 1px solid var(--border);
     }
-    .cat-spend-row.selected { border-color: var(--accent); background: rgba(255,107,0,0.12); }
+    .cat-spend-row.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
 
     .prog-item { margin-bottom: 14px; }
-    .prog-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+    .prog-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
     .prog-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
-    .prog-fill { height: 100%; background: var(--green); border-radius: 6px; transition: width 0.3s; }
-    .prog-fill.warn { background: var(--orange); }
+    .prog-fill { height: 100%; background: var(--accent); border-radius: 6px; transition: width 0.3s; }
+    .prog-fill.sky { background: var(--sky); }
 
-    .ob-item, .hist-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .ob-item, .hist-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
     .ob-item:last-child, .hist-item:last-child { border-bottom: none; }
     .ob-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    .ob-btn { padding: 7px 11px; border-radius: 8px; border: none; background: var(--green); color: #fff; font-weight: 600; font-size: 12px; cursor: pointer; }
-    .mini-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: var(--text); font-weight: 600; font-size: 11px; cursor: pointer; }
-    .mini-btn.danger { border-color: rgba(255,59,48,0.4); color: var(--red); background: rgba(255,59,48,0.08); }
-    .ob-done { font-size: 12px; color: var(--green); font-weight: 600; }
+    .ob-btn {
+      padding: 7px 11px; border-radius: 9px; border: none;
+      background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .mini-btn {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--text); font-weight: 600; font-size: 11px; cursor: pointer;
+    }
+    .mini-btn.danger {
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--red);
+      background: rgba(248, 113, 113, 0.08);
+    }
+    .ob-done { font-size: 12px; color: var(--accent); font-weight: 700; }
 
     .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .filter-chip { padding: 6px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--hint); font-size: 12px; font-weight: 600; cursor: pointer; }
-    .filter-chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .filter-chip {
+      padding: 6px 11px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--hint); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+    }
 
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--card);
+      background: rgba(20, 28, 34, 0.94);
+      backdrop-filter: blur(14px);
       display: flex;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid var(--border);
       padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
       z-index: 100;
     }
     .nav-item { flex: 1; text-align: center; font-size: 10px; color: var(--hint); cursor: pointer; }
-    .nav-item.active { color: var(--accent); font-weight: 600; }
+    .nav-item.active { color: var(--accent); font-weight: 700; }
     .nav-icon { font-size: 17px; display: block; margin-bottom: 2px; }
     .tab { display: none; }
     .tab.active { display: block; }
@@ -149,8 +253,8 @@
     <div class="card">
       <h2>Внести доход</h2>
       <div class="toggle-row">
-        <button class="toggle-btn green active" id="inc-person-zhenya" onclick="selectIncomePerson('Женя')">👨 Женя</button>
-        <button class="toggle-btn green" id="inc-person-polina" onclick="selectIncomePerson('Полина')">👩 Полина</button>
+        <button class="toggle-btn active" id="inc-person-zhenya" onclick="selectIncomePerson('Женя')">👨 Женя</button>
+        <button class="toggle-btn" id="inc-person-polina" onclick="selectIncomePerson('Полина')">👩 Полина</button>
       </div>
 
       <input type="number" id="inc-amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
@@ -171,7 +275,7 @@
       </select>
 
       <input type="text" id="inc-comment" placeholder="Комментарий (например: аванс, проект)">
-      <button class="primary-btn green" id="inc-submit-btn" onclick="submitIncome()">Зачислить доход</button>
+      <button class="primary-btn" id="inc-submit-btn" onclick="submitIncome()">Зачислить доход</button>
     </div>
 
     <div class="card">
@@ -179,8 +283,8 @@
       <p style="font-size: 12px; color: var(--hint); margin-top: -6px;">Записывается как «Перевод между счетами» и не считается расходом</p>
 
       <div class="toggle-row">
-        <button class="toggle-btn blue active" id="tr-person-zhenya" onclick="selectTransferPerson('Женя')">👨 Женя</button>
-        <button class="toggle-btn blue" id="tr-person-polina" onclick="selectTransferPerson('Полина')">👩 Полина</button>
+        <button class="toggle-btn sky active" id="tr-person-zhenya" onclick="selectTransferPerson('Женя')">👨 Женя</button>
+        <button class="toggle-btn sky" id="tr-person-polina" onclick="selectTransferPerson('Полина')">👩 Полина</button>
       </div>
 
       <input type="number" id="tr-amount" class="amount-input" placeholder="0 ₽" inputmode="decimal">
@@ -202,7 +306,7 @@
       </select>
 
       <input type="text" id="tr-comment" placeholder="Комментарий (например: на общий бюджет)">
-      <button class="primary-btn blue" id="tr-submit-btn" onclick="submitTransfer()">Выполнить перевод</button>
+      <button class="primary-btn sky" id="tr-submit-btn" onclick="submitTransfer()">Выполнить перевод</button>
     </div>
   </div>
 
@@ -293,14 +397,14 @@
         </div>
         <div class="split-box">
           <div class="split-label">Доходы за месяц</div>
-          <div class="split-val" id="total-income" style="color: var(--green);">0 ₽</div>
+          <div class="split-val" id="total-income" style="color: var(--accent);">0 ₽</div>
         </div>
       </div>
 
       <div class="split-grid" style="margin-top: 10px;">
         <div class="split-box">
           <div class="split-label">Переводов за месяц</div>
-          <div class="split-val" id="total-transfers" style="color: var(--blue);">0 ₽</div>
+          <div class="split-val" id="total-transfers" style="color: var(--sky);">0 ₽</div>
         </div>
         <div class="split-box">
           <div class="split-label">Доходы − Расходы</div>
@@ -385,7 +489,11 @@
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
-      try { tg.expand(); } catch (e) {}
+      try {
+        tg.expand();
+        tg.setHeaderColor?.('#0F1417');
+        tg.setBackgroundColor?.('#0F1417');
+      } catch (e) {}
     }
 
     function safeAlert(msg) {
@@ -492,7 +600,7 @@
       const manageBox = document.getElementById('manage-categories-list');
       if (manageBox) {
         manageBox.innerHTML = categories.map(cat => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
             <span>${cat.icon || '🏷️'} <b>${cat.label || cat.id}</b></span>
             <button class="mini-btn danger" onclick="deleteCategoryItem('${escapeJs(cat.id)}')">Удалить</button>
           </div>
@@ -609,10 +717,10 @@
 
       if (t.type === 'Доход') {
         amountText = `+${formatRub(t.amount)}`;
-        amountColor = 'var(--green)';
+        amountColor = 'var(--accent)';
       } else if (t.type === 'Перевод между счетами') {
         amountText = `⇄ ${formatRub(t.amount)}`;
-        amountColor = 'var(--blue)';
+        amountColor = 'var(--sky)';
       }
 
       const cleanDate = normalizeDisplayDate(t.date);
@@ -668,7 +776,6 @@
 
       const items = categories
         .map(c => ({ id: c.id, label: c.label || c.id, icon: c.icon || '🏷️', val: spentMap[c.id] || 0 }))
-        .filter(x => x.val > 0 || categories.length <= 12)
         .sort((a, b) => b.val - a.val);
 
       spendListEl.innerHTML = items.map(item => {
@@ -718,7 +825,7 @@
       const netVal = appData.summary.netCashflow ?? ((appData.summary.totalIncome || 0) - (appData.summary.totalSpent || 0));
       const netEl = document.getElementById('net-cashflow');
       netEl.textContent = (netVal > 0 ? '+' : '') + formatRub(netVal);
-      netEl.style.color = netVal >= 0 ? 'var(--green)' : 'var(--red)';
+      netEl.style.color = netVal >= 0 ? 'var(--accent)' : 'var(--red)';
 
       document.getElementById('zhenya-spent').textContent = formatRub(appData.summary.zhenyaSpent);
       document.getElementById('polina-spent').textContent = formatRub(appData.summary.polinaSpent);
@@ -779,7 +886,7 @@
         </div>
         <div class="prog-item">
           <div class="prog-head"><span>👩 Полина (${pPct}%)</span><b>${formatRub(pVal)}</b></div>
-          <div class="prog-bar"><div class="prog-fill warn" style="width:${pPct}%"></div></div>
+          <div class="prog-bar"><div class="prog-fill sky" style="width:${pPct}%"></div></div>
         </div>
       `;
     }
