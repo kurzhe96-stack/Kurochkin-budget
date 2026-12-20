@@ -1,8 +1,10 @@
-const CACHE_NAME = 'kurochkin-budget-v1';
+const CACHE_NAME = 'kurochkin-budget-nordic-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -24,7 +26,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Запросы к Google Apps Script всегда идут напрямую в сеть
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
